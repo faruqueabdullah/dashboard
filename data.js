@@ -43,7 +43,7 @@ export const menu = [
         id: 4,
         title: "Posts",
         url: "/posts",
-        icon: "post2.svg",
+        icon: "post.svg",
       },
     ],
   },
@@ -171,7 +171,7 @@ export const chartBoxUser = {
   color: "#8884d8",
   icon: "/userIcon.svg",
   title: "Total Users",
-  number: "11.238",
+  number: "$11.238",
   dataKey: "users",
   percentage: 45,
   chartData: [
@@ -189,7 +189,7 @@ export const chartBoxProduct = {
   color: "skyblue",
   icon: "/productIcon.svg",
   title: "Total Products",
-  number: "238",
+  number: "$238",
   dataKey: "products",
   percentage: 21,
   chartData: [
@@ -223,7 +223,7 @@ export const chartBoxConversion = {
   color: "gold",
   icon: "/conversionIcon.svg",
   title: "Total Ratio",
-  number: "2.6",
+  number: "$2.6",
   dataKey: "ratio",
   percentage: 12,
   chartData: [
