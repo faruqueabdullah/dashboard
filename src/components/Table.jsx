@@ -1,25 +1,44 @@
 import { DataGrid } from "@mui/x-data-grid";
+import { Link } from "react-router-dom";
 
 export default function Table(props) {
-  
 
-  // const rows = [
-  //   { id: 1, lastName: "Snow", firstName: "Jon", age: 14, verified:true },
-  //   { id: 2, lastName: "Lannister", firstName: "Cersei", age: 31, verified:false },
-  //   { id: 3, lastName: "Lannister", firstName: "Jaime", age: 31 },
-  //   { id: 4, lastName: "Stark", firstName: "Arya", age: 11 },
-  //   { id: 5, lastName: "Targaryen", firstName: "Daenerys", age: null },
-  //   { id: 6, lastName: "Melisandre", firstName: null, age: 150 },
-  //   { id: 7, lastName: "Clifford", firstName: "Ferrara", age: 44 },
-  //   { id: 8, lastName: "Frances", firstName: "Rossini", age: 36 },
-  //   { id: 9, lastName: "Roxie", firstName: "Harvey", age: 65 },
-  // ];
+  function handleDelete(id) {
+    // make api call to delte the row
+    console.log(`Id : ${id} is deleted.`);
+  }
+  // the reason behind adding this column in the table component is to make it dynammic. Because this column contain button that take us to another page and show details of the users/products etc.
+  const action = {
+    field: "actions",
+    headerName: "Actions",
+    width: 100,
+    renderCell: (params) => {
+      // console.log(params)
+      return (
+        <div className="actions flex gap-2 items-center h-full">
+          <Link to={`/${props.page}/${params.row.id}`}>
+            <img className="cursor-pointer" src="./view.svg" alt="view" />
+          </Link>
+          <div className="delete">
+            <img
+              className="cursor-pointer"
+              src="./delete.svg"
+              alt="delete"
+              onClick={() => {
+                handleDelete(params.row.id);
+              }}
+            />
+          </div>
+        </div>
+      );
+    },
+  };
 
   return (
     <div className="userdata w-full">
       <DataGrid
         rows={props.rows}
-        columns={props.columns}
+        columns={[...props.columns, action]}
         initialState={{
           pagination: {
             paginationModel: {

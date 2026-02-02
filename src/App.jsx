@@ -6,9 +6,10 @@ import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import Global from "./global/Global";
 import Signuppage from "./pages/Signuppage";
 import Loginpage from "./pages/Loginpage";
+import Product from "./pages/Product/Product";
+import User from "./pages/User/User";
 
 function App() {
-
   const router = createBrowserRouter([
     {
       path: "/",
@@ -26,18 +27,25 @@ function App() {
           path: "/products",
           element: <Products />,
         },
+        {
+          path: "/user/:id",
+          element: <User />,
+        },
+        {
+          path: "/product/:id",
+          element: <Product />,
+        },
       ],
     },
     {
-      path:'/userlogin',
-      element:<Loginpage/>
+      path: "/userlogin",
+      element: <Loginpage />,
     },
     {
-      path:'/usersignup',
-      element:<Signuppage/>
+      path: "/usersignup",
+      element: <Signuppage />,
     },
   ]);
-
 
   return (
     <>

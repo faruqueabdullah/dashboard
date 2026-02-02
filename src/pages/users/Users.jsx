@@ -1,15 +1,32 @@
+import { useState } from "react";
 import { userRows } from "../../../data";
+import Add from "../../components/Add";
 import Table from "../../components/Table";
 
 export default function Users() {
+
+  
+
   const columns = [
     { field: "id", headerName: "ID", width: 90 },
     {
       field: "avatar",
       headerName: "Avatar",
       width: 100,
-      renderCell: (image) => {
-        return <img src={image.row.img || "./noavatar.png"} alt="avatar" style={{width:30, height:30, borderRadius:'100%', objectFit:'cover'}}/>
+      renderCell: (params) => {
+        // console.log(params)
+        return (
+          <img
+            src={params.row.img || "./noavatar.png"}
+            alt="avatar"
+            style={{
+              width: 30,
+              height: 30,
+              borderRadius: "100%",
+              objectFit: "cover",
+            }}
+          />
+        );
       },
     },
     {
@@ -33,29 +50,38 @@ export default function Users() {
     {
       field: "phone",
       headerName: "Phone",
-      type:"text",
+      type: "text",
       sortable: false,
       width: 130,
     },
     {
-      field: "actions",
-      headerName: "Actions",
-      width: 100,
-      renderCell: () => {
-        return <div className="actions flex gap-2 items-center h-full">
-          <div className="view"><img className="cursor-pointer" src="./view.svg" alt="view" /></div>
-          <div className="delete"><img className="cursor-pointer" src="./delete.svg" alt="delete" /></div>
-        </div>
-      },
+      field: "createdAt",
+      headerName: "CreatedAt",
+      type: "text",
+      sortable: false,
+      width: 130,
+    },
+    {
+      field: "verified",
+      headerName: "Verified",
+      type: "boolean",
+      sortable: false,
+      width: 130,
     },
   ];
+
+  const[isClicked, setIsClicked] = useState(false)
+
   return (
     <div className="users">
-        <div className="info">
-            <h1>Users</h1>
-            <button>click</button>
-        </div>     
-        <Table columns={columns} rows={userRows}/>
+      <div className="info flex gap-5 py-2">
+        <h1 className="text-2xl">Users</h1>
+        <button onClick={()=>setIsClicked(true)} className="bg-white rounded-sm text-black w-24 cursor-pointer p-1">
+          Add users
+        </button>
+      </div>
+      <Table page={"user"} columns={columns} rows={userRows} />
+      {isClicked && <Add page={"user"} setIsClicked={setIsClicked} columns={columns}/>}
     </div>
-  )
+  );
 }
